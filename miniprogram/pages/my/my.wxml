@@ -1,0 +1,90 @@
+<view class="info" bindtap="redirectToLogin" >
+  <view class="infoLeft">
+    <!-- <image wx:if="!user" src="../../images/tx.png" mode="aspectFill" class="txImg" /> -->
+    <image wx:if="user" src="{{avatar}}" mode="aspectFill" class="txImg" />
+  </view>
+  <view class="infoRight">
+    <view class="irItem">账号</view>
+    <view class="irItem">{{user ? user : '暂未登录'}}</view>
+  </view>
+</view>
+
+<view class="gnBox">
+  <tui-list-view color="#777">
+    <navigator wx:if="{{user}}" url="/pages/my/record/record">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" >
+      <view class="dis">
+      
+        <view class="sj"></view>
+        <text class="cuIcon-edit text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+        智能推荐
+      </view>
+    </tui-list-cell>
+  </navigator>
+    <navigator wx:if="{{!user}}" url="/pages/my/login/login">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" bind:tap="jumpFn" data-type="{{2}}">
+      <view class="dis">
+       
+
+        <view class="sj"></view>
+        <text class="cuIcon-vip text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+        登录/注册
+      </view>
+    </tui-list-cell>
+  </navigator>
+    <navigator wx:if="{{user}}" url="/pages/my/orders/orders">
+  <tui-list-cell hover="{{false}}" arrow="{{true}}">
+    <view class="dis">
+      <view class="sj"></view>
+      <text class="cuIcon-newshot text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+      打车账单
+    </view>
+  </tui-list-cell>
+</navigator>
+<navigator wx:if="{{user}}" url="/pages/my/shopcart/shopcart">
+  <tui-list-cell hover="{{false}}" arrow="{{true}}">
+    <view class="dis">
+      <view class="sj"></view>
+      <text class="cuIcon-shop text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+      购物清单
+    </view>
+  </tui-list-cell>
+</navigator>
+<!-- <navigator url="/pages/my/payment/payment">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" >
+      <view class="dis">
+        <view class="sj"></view>
+        订单管理
+      </view>
+    </tui-list-cell>
+  </navigator> -->
+  <navigator wx:if="{{user}}" url="/pages/my/information/information">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" >
+      <view class="dis">
+        <view class="sj"></view>
+        <text class="cuIcon-profile text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+        个人信息
+      </view>
+    </tui-list-cell>
+  </navigator>
+  <navigator wx:if="{{user==='admin'}}" url="/pages/my/admin/pass/pass">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" >
+      <view class="dis">
+        <view class="sj"></view>
+        <text class="cuIcon-cascades text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+        后台管理
+      </view>
+    </tui-list-cell>
+  </navigator>
+  <navigator  url="/pages/my/aboutus/aboutus">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" >
+      <view class="dis">
+        <view class="sj"></view>
+        <text class="cuIcon-link text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
+        关于我们
+      </view>
+    </tui-list-cell>
+  </navigator>
+  </tui-list-view>
+  <button wx:if ="{{user}}"bindtap="showLogoutConfirm">退出登录</button>
+</view>

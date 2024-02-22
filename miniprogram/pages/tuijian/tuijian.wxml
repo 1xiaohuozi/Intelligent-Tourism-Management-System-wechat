@@ -1,0 +1,52 @@
+<view class="title-container">
+<rich-text style="text-align:center;font-size: 16px;font-family:'阿里妈妈东方大楷 Regular'" >根据您的偏好，为您制定以下路线</rich-text>
+</view>
+<navigator  wx:for="{{ nearbyList }}" wx:for-item="item" wx:key="index" url="/pages/nearby/nearbydetail/nearbydetail?id={{ item._id }}">
+  <view class="view">
+    <!-- 添加序号 -->
+ 
+
+    <view class="img">
+      <text class="title"></text>
+      <!-- 使用item.img作为图片地址 -->
+      <image src="{{ item.img }}"></image>
+    </view>
+    <view class="name">
+      <!-- 使用item.name作为景点名称 -->
+      <view class="indexing">{{ index + 1 }}</view>
+      <view class="text">{{ item.name }}</view>
+     
+      <view class="icons">
+        <image class="icon" src="{{ item.eva >= 1 ? '../../images/star_1.png' : '../../images/star_0.png' }}"></image>
+        <image class="icon" src="{{ item.eva >= 2 ? '../../images/star_1.png' : '../../images/star_0.png' }}"></image>
+        <image class="icon" src="{{ item.eva >= 3 ? '../../images/star_1.png' : '../../images/star_0.png' }}"></image>
+        <image class="icon" src="{{ item.eva >= 4 ? '../../images/star_1.png' : '../../images/star_0.png' }}"></image>
+        <image class="icon" src="{{ item.eva >= 5 ? '../../images/star_1.png' : '../../images/star_0.png' }}"></image>
+      </view>
+
+      <!-- 使用item.eva作为评分显示 -->
+      <view class="eva">评价{{ item.eva }}分</view>
+    </view>
+
+    <view class="addr">
+      <image class="icon" src="../../images/map_a.png"></image>
+      <view class="txt">{{ item.desc }}</view>
+    </view>
+    <!-- 分割线 -->
+    <view class="divLine"></view>
+  </view>
+</navigator>
+
+
+
+<view class="rich-text-container">
+  <rich-text style="font-size: 18px;font-weight:lighter;font-family:'阿里妈妈东方大楷 Regular'" nodes="{{result}}"></rich-text>
+</view>
+<view class="divLine"></view>
+<view class="title-container">
+  <rich-text style="font-size: 20px;font-family:'阿里妈妈东方大楷 Regular'" >景点导航路线：</rich-text>
+</view>
+
+<map id="map" style="width: 100%; height: 400px;" longitude="{{longitude}}" latitude="{{latitude}}" scale="11" markers="{{markers}}" polyline="{{polylines}}" show-location="true"></map>
+
+<view class="divLine"></view>

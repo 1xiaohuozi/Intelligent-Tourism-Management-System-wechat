@@ -1,0 +1,33 @@
+<view class="jxBox">
+  <view class="t4 dis">
+    <view class="circle b1"></view>
+    填写信息
+  </view>
+  
+  <form bindsubmit="formSubmit">
+    <view class="box">
+      <tui-input label="年龄" type="number" name="age" placeholder="请选择年龄" disabled value="{{info.age}}" bindtap="openAgePicker"></tui-input>
+      <tui-input label="性别" name="sex" placeholder="请选择性别" disabled value="{{info.sex}}" bind:tap="openSexFn"></tui-input>
+      <tui-input label="职业" name="career" placeholder="请选择职业" disabled value="{{info.career}}" bindtap="openCareerPicker"></tui-input>
+      <tui-input label="预算" name="budget" placeholder="请选择预算(元)" disabled value="{{info.budget}}" bindtap="openBudgetPicker"></tui-input>
+      <tui-input label="身体情况" name="bodyState" placeholder="请选择身体情况" disabled value="{{info.bodyState}}" bindtap="openBodyStatePicker"></tui-input>
+      <tui-input label="爱好" name="likes" placeholder="请输入爱好，可填写多项" clearable value="{{info.likes}}"></tui-input>
+      <tui-input label="不喜欢" name="dislike" placeholder="填写不喜欢的事务，可填写多项" clearable value="{{info.dislike}}"></tui-input>
+<tui-input label="曾去景点" name="his_go" placeholder="请输入曾去景点" clearable value="{{info.his_go}}"></tui-input>
+
+    </view>
+
+    <tui-button margin="auto" width="97%" formType="submit">AI智能推荐</tui-button>
+  </form>
+  <!-- <text>{{result}}</text> -->
+  <!-- <view wx:if="loadingModalVisible==='1'" class="circle-spin">
+   <text>加载中</text>
+ </view> -->
+</view>
+
+<!--弹窗选择器-->
+<tui-picker show="{{sexShow}}" pickerData="{{sexList}}" bindhide="sexHide" bindchange="sexChange"></tui-picker>
+<tui-picker show="{{careerShow}}" pickerData="{{careerList}}" bindhide="careerHide" bindchange="careerChange"></tui-picker>
+<tui-picker show="{{ageShow}}" pickerData="{{ageList}}" bindhide="ageHide" bindchange="ageChange"></tui-picker>
+<tui-picker show="{{budgetShow}}" pickerData="{{budgetList}}" bindhide="budgetHide" bindchange="budgetChange"></tui-picker>
+<tui-picker show="{{bodyStateShow}}" pickerData="{{bodyStateList}}" bindhide="bodyStateHide" bindchange="bodyStateChange"></tui-picker>

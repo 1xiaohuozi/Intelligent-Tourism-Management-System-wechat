@@ -1,0 +1,77 @@
+
+
+  <view class='mapTab'>
+    <view class="" bindtap='clickHotel'>
+      <image class="icon-image" wx:if="{{click1}}" src="../images/select.png"/>
+      <image class="icon-image" wx:else="{{click1}}" src="../images/hotel.png"></image>
+      <view class='tabText'>酒店</view>   
+    </view>
+    <view class="" bindtap='clickFood'>
+      <image class="icon-image" wx:if="{{click2}}" src="../images/select.png"/>
+      <image class="icon-image" wx:else="{{click2}}" src="../images/food.png"></image>
+      <view class='tabText'>美食</view>
+    </view>
+    <view class="" bindtap='clickScenic'>
+      <image class="icon-image" wx:if="{{click4}}" src="../images/select.png"/>
+      <image class="icon-image" wx:else="{{click4}}" src="../images/景区.png"></image>
+      <view class='tabText'>景区</view>
+    </view>
+  </view>
+  <view class="map_container">
+    <map class="map" id="map" longitude="{{longitude}}" latitude="{{latitude}}" scale="16" show-location="true" markers="{{markers}}"
+      bindmarkertap="makertap" controls="{{controls}}" bindcontroltap="clickcontrol" bindregionchange="mapchange"></map>
+  </view>
+  <view class="map_text" wx:if="{{textData.name}}">
+    <view class="map-1" bindtap="getRoute">
+      <image src="../images/here.png"></image>
+      <view>路线</view>
+    </view>
+    <text class="h1">{{textData.name}}</text>
+    <text>{{textData.desc}}</text>
+  </view>
+  <view class="divider"></view> 
+  <view class="city-location" style="margin-left: 10px;">
+  <text style="font-size: 16px;font-weight: bold;color: rgb(19, 18, 18);">{{currentCity}}</text>
+  <image src="../images/下拉.png" class="down-arrow"></image> 
+</view>
+
+<view class="gray-divider"></view>
+
+<view class="destination-input" style="margin-left: 10px;">
+  <text style="font-size: 15px; font-weight: bold; color: rgb(22, 21, 21);">目的地：</text>
+  <view class="input-container" style="position: relative; margin-left: 10px; width: 80%;">
+    <icon class="search-icon" type="search" size="23" color="#888888"></icon>
+    <input bindtouchstart="bindInput" placeholder="查找景区、公交、地铁" value="{{keywords}}" style="height: 120%;width: 100%;" />
+  </view>
+
+
+
+</view>
+
+
+
+
+<view class="gray-divider"></view>
+<view class="start-button">
+  <button bindtap="getRoute">立即出发</button>
+</view>
+
+
+    <view class="bottom-buttons">
+    <image src="../images/jingdiandaohang.png" class="bottom-button button1"bindtap="redirectToJingdian"></image>
+    <view class="bottom-buttons-right">
+      <image src="../images/zhinengtuijian.png" class="bottom-button button2" bindtap="redirectToTab"></image>
+      <image src="../images/gexingdingzhi.png" class="bottom-button button3" bindtap="showAwaitToast"></image>
+
+    </view>
+  </view>
+
+ 
+<view class="bottom-button5">
+  <button ></button>
+</view>
+
+
+
+
+ 

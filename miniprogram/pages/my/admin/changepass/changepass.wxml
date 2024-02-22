@@ -1,0 +1,20 @@
+<!-- adminChangePass.wxml -->
+<view class="container">
+  <view class="form-group">
+    <label class="label">原用户名：</label>
+    <input class="input" type="text" placeholder="请输入原用户名" bindinput="handleOldUserInput" />
+  </view>
+  <view class="form-group">
+    <label class="label">原密码：</label>
+    <input class="input" type="password" placeholder="请输入原密码" bindinput="handleOldPassInput" />
+  </view>
+  <view class="form-group">
+    <label class="label">新用户名：</label>
+    <input class="input" type="text" placeholder="请输入新用户名" bindinput="handleNewUserInput" />
+  </view>
+  <view class="form-group">
+    <label class="label">新密码：</label>
+    <input class="input" type="password" placeholder="请输入新密码" bindinput="handleNewPassInput" />
+  </view>
+  <button class="submit-btn" bindtap="changeAccount">确认修改</button>
+</view>

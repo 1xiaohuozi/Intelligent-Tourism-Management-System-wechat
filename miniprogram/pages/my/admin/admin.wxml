@@ -1,0 +1,24 @@
+<!-- pages/my/admin/admin.wxml -->
+<view class="container">
+  <!-- <view class="title">附近景点管理</view> -->
+  <!-- 显示已有的附近景点信息 -->
+  <view class="nearby-list">
+    <block wx:for="{{ nearbyList }}" wx:key="_id">
+      <view class="nearby-item">
+        <view class="item-header">
+          <text class="item-name">{{ item.name }}</text>
+          <text class="item-desc">{{ item.desc }}</text>
+        </view>
+        <view class="item-footer">
+          <!-- 添加编辑按钮 -->
+          <button class="edit-button" bindtap="editNearby" data-id="{{ item._id }}">编辑</button>
+          <!-- 添加删除按钮 -->
+          <button class="delete-button" bindtap="deleteNearby" data-id="{{ item._id }}">删除</button>
+        </view>
+      </view>
+    </block>
+  </view>
+  <!-- 添加附近景点按钮 -->
+  <button class="add-button" bindtap="addNearby">添加附近景点</button>
+  <button class="add-button" type="default" bindtap="loadNearbyList">刷新</button>
+</view>

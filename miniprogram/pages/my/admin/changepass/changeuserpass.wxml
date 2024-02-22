@@ -1,0 +1,35 @@
+<!-- adminChangePass.wxml -->
+<view class="container">
+  <!-- 表单输入 -->
+  <view class="form-group">
+    <label class="label">原用户名：</label>
+    <input class="input" type="text" placeholder="请输入原用户名" bindinput="handleOldUserInput" />
+  </view>
+  <view class="form-group">
+    <label class="label">原密码：</label>
+    <input class="input" type="password" placeholder="请输入原密码" bindinput="handleOldPassInput" />
+  </view>
+  <view class="form-group">
+    <label class="label">新用户名：</label>
+    <input class="input" type="text" placeholder="请输入新用户名" bindinput="handleNewUserInput" />
+  </view>
+  <view class="form-group">
+    <label class="label">新密码：</label>
+    <input class="input" type="password" placeholder="请输入新密码" bindinput="handleNewPassInput" />
+  </view>
+  <button class="submit-btn" bindtap="changeAccount">确认修改</button>
+
+  <!-- 用户列表 -->
+  <view class="user-list">
+    <view class="divider"></view>
+    <block wx:for="{{ userList }}" wx:key="index">
+      <view class="user-item">
+        <text>{{ index + 1 }}：</text>
+        <text>用户名: {{ item.user }}</text>
+        <text>密码: {{ item.pass }}</text>
+      </view>
+      <!-- 使用分隔线增加可读性 -->
+      <view class="divider"></view>
+    </block>
+  </view>
+</view>

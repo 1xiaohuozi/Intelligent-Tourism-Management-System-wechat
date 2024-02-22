@@ -1,0 +1,17 @@
+<!--pages/about/about.wxml-->
+<view>
+    <view class="header" catchtap="previewQrCode">
+        <image src="{{ developer.img }}"></image>
+        <text>若有问题和合作     </text>
+        <text>欢迎添加微信咨询</text>
+    </view>
+    <view class="main">
+        <view class="developerItemView" wx:for="{{ developer.items }}" wx:key="index">
+            <view>{{ item.title }}</view>
+            <view>{{ item.text }}</view>
+        </view>
+    </view>
+    <view class="footer">
+        <text>版本号：{{ developer.version }}</text>
+    </view>
+</view>

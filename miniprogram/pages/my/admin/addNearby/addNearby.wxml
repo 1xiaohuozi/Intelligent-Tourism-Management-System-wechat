@@ -1,0 +1,35 @@
+<!-- addNearby.wxml -->
+<view class="container">
+  <form bindsubmit="submitForm">
+    <view class="form-group">
+      <label class="label">名称：</label>
+      <input class="input" type="text" name="name" />
+    </view>
+    <view class="form-group">
+      <label class="label">城市：</label>
+      <input class="input" type="text" name="city" />
+    </view>
+    <view class="form-group">
+      <label class="label">地址：</label>
+      <input class="input" type="text" name="desc" value="{{ desc }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">评价：</label>
+      <input class="input" type="text" name="eva" />
+    </view>
+    <view class="form-group">
+      <label class="label">选择图片：</label>
+      <button class="upload-btn" bindtap="chooseImage">选择图片</button>
+      <image class="preview-image" src="{{ previewImage }}"></image>
+    </view>
+    <view class="form-group">
+      <label class="label">纬度：</label>
+      <input class="input" type="text" name="latitude" />
+    </view>
+    <view class="form-group">
+      <label class="label">经度：</label>
+      <input class="input" type="text" name="longitude" />
+    </view>
+    <button class="submit-btn" formType="submit">添加</button>
+  </form>
+</view>

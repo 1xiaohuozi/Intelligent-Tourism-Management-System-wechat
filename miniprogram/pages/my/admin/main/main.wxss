@@ -1,0 +1,27 @@
+page {
+  background-image: url('https://7465-text1-0glgatqoa5f40607-1301916116.tcb.qcloud.la/bjbj.jpg?sign=902697557f5e3459c75a5c030c7eec9a&t=1706662989');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+}
+
+.button {
+  margin-bottom: 20px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.button:hover {
+  background-color: #0056b3;
+}

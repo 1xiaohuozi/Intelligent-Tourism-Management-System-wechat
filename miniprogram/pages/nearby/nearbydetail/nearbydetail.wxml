@@ -1,0 +1,43 @@
+<view class="container">
+ <!-- 轮播图区域 -->
+ <swiper class="swiper-container" indicator-dots indicator-color="#fff" autoplay interval="3000" circular>
+    <!-- 轮播项 -->
+    <swiper-item>
+      <view class="item">
+        <image src="{{nearbyDetail.img1}}" mode="aspectFill"></image>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="item">
+        <image src="{{nearbyDetail.img2}}" mode="aspectFill"></image>
+      </view>
+    </swiper-item>
+    <swiper-item>
+      <view class="item">
+        <image src="{{nearbyDetail.img3}}"  mode="aspectFill"></image>
+      </view>
+    </swiper-item>
+  </swiper>
+
+  <!-- 景点信息 -->
+  <view class="info">
+    <text class="name">{{ nearbyDetail.name }}</text>
+    <view class="gray-divider"></view>
+    <text class="address" user-select="true">地址：{{ nearbyDetail.desc }}</text>
+    <view class="gray-divider"></view>
+    <view class="eva">
+      <text>评分：</text>
+      <block wx:for="{{ [1, 2, 3, 4, 5] }}" wx:key="index">
+        <image class="icon" src="{{ item <= nearbyDetail.eva ? '../../../images/star_1.png' : '../../../images/star_0.png' }}"></image>
+      </block>
+    </view>
+    <view class="gray-divider"></view>
+    <text class="introduction"  user-select="true">{{ nearbyDetail.introduction }}</text>
+    <view class="gray-divider"></view>
+    <!-- 使用 Flexbox 布局将按钮水平排列 -->
+    <view class="button-container">
+      <button style="margin-right: 10px;width: 140px;" type="primary" bindtap="navigateToRoutes">立即前往</button>
+      <button style="width: 140px;" type="primary" bindtap="navigateToShopping">周边购物</button>
+    </view>
+  </view>
+</view>

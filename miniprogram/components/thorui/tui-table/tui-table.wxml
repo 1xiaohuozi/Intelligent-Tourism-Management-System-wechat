@@ -1,0 +1,2 @@
+<!--需要固定宽高滚动在页面层使用scroll-view即可-->
+<scroll-view scroll-x="true"  class="tui-table__box" style="background-color: #fff; width: 100%;min-height: 1000rpx;white-space: nowrap;{{'border-top:'+(borderTop?borderWidth+' solid '+borderColor:'0')+';'+('border-left:'+(borderLeft?borderWidth+' solid '+borderColor:'0')+';')+('border-bottom:'+(borderBottom?borderWidth+' solid '+borderColor:'0')+';')+('border-right:'+(borderRight?borderWidth+' solid '+borderColor:'0')+';')}}"><slot></slot></scroll-view>

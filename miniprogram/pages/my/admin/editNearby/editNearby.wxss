@@ -1,0 +1,75 @@
+/* editNearby.wxss */
+.container {
+  padding: 20rpx;
+}
+
+.form-group {
+  margin-bottom: 20rpx;
+}
+
+.label {
+  display: inline-block;
+  width: 170srpx; /* 调整宽度为120rpx */
+  text-align: right; /* 文字右对齐 */
+  font-weight: bold; /* 加粗字体 */
+  margin-right: 10rpx; /* 右侧留出一定间距 */
+}
+
+.input{
+  width: 550rpx; /* Adjust width as needed */
+  padding: 10rpx; /* Add padding for input fields */
+  border: 1rpx solid #ccc; /* Add border for input fields */
+  border-radius: 5rpx; /* Add border-radius for input fields */
+}
+
+.textarea {
+  height: 120rpx; /* Adjust height of textarea */
+}
+
+.submit-btn {
+  width: 100%;
+  height: 80rpx;
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5rpx;
+  font-size: 32rpx;
+  text-align: center;
+  line-height: 80rpx;
+  cursor: pointer; /* Add cursor pointer on hover */
+}
+
+/* Optional: Add hover effect on submit button */
+.submit-btn:hover {
+  background-color: #0056b3; /* Darker color on hover */
+}
+
+/* Optional: Add box-shadow effect on form container */
+.container {
+  box-shadow: 0 2rpx 4rpx rgba(0, 0, 0, 0.1); /* Add shadow effect */
+}
+.preview-image {
+  width: 350rpx; /* Adjusted width */
+  height: 200rpx; /* Adjusted height */
+  margin-top: 10rpx; /* Added margin-top */
+  border-radius: 5rpx;
+  display: block;
+  margin: 0 auto; /* 居中 */
+}
+.upload-btn {
+  width: 50px;
+  display: inline-block;
+  padding: 15rpx 10rpx; /* 调整按钮内边距 */
+  font-size: 28rpx; /* 调整字体大小 */
+  background-color: #007bff; /* 设置背景颜色 */
+  color: #fff; /* 设置文字颜色 */
+  border: none; /* 移除边框 */
+  border-radius: 10rpx; /* 设置圆角 */
+  cursor: pointer; /* 添加鼠标指针 */
+  transition: background-color 0.3s ease; /* 添加过渡效果 */
+}
+
+.upload-btn:hover {
+  background-color: #0056b3; /* 鼠标悬停时的背景颜色 */
+}
+

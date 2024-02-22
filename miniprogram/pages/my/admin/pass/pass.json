@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "tui-input": "/components/thorui/tui-input/tui-input",
+    "tui-button": "/components/thorui/tui-button/tui-button"
+  },
+  "navigationBarTitleText": "登录后台"
+}

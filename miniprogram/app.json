@@ -1,0 +1,81 @@
+{
+  "pages": [
+    "pages/map/index/index",
+    "pages/search/search",
+    "pages/my/login/login",
+    "pages/my/record/record",
+
+    "pages/tuijian/tuijian",
+    "pages/nearby/nearby",
+    "pages/map/inputtip/inputtip",
+    "pages/map/routes/routes",
+    "pages/my/my",
+    "pages/my/orders/orders",
+    "pages/my/payment/payment",
+    "pages/my/admin/admin",
+    "pages/my/admin/pass/pass",
+    "pages/my/admin/editNearby/editNearby",
+    "pages/my/admin/addNearby/addNearby",
+    "pages/my/admin/main/main",
+    "pages/my/admin/changepass/changepass",
+    "pages/my/admin/changepass/changeuserpass",
+    "pages/my/aboutus/aboutus",
+    "pages/nearby/nearbydetail/nearbydetail",
+    "colorui/components/cu-custom",
+    "pages/my/information/information",
+    "pages/my/register/register",
+    "pages/nearby/shopping/shopping",
+    "pages/nearby/shopping/shopdetail/shopdetail",
+    "pages/nearby/shopping/shopall/shopall",
+    "pages/my/shopcart/shopcart"
+  ],
+  "window": {
+    "backgroundColor": "#F6F6F6",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#F6F6F6",
+    "navigationBarTitleText": "",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents",
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "tabBar": {
+    "color": "#333333",
+    "selectedColor": "#3c9cff",
+    "list": [
+      {
+        "text": "首页",
+        "pagePath": "pages/map/index/index",
+        "iconPath": "./images/index.png",
+        "selectedIconPath": "./images/indexAct.png"
+      },
+      {
+        "text": "AI推荐",
+        "pagePath": "pages/search/search",
+        "iconPath": "./images/search.png",
+        "selectedIconPath": "./images/searchAct.png"
+      },
+      {
+        "text": "附近",
+        "pagePath": "pages/nearby/nearby",
+        "iconPath": "./images/nearby.png",
+        "selectedIconPath": "./images/nearbyAct.png"
+      },
+      {
+        "text": "我的",
+        "pagePath": "pages/my/my",
+        "iconPath": "./images/me.png",
+        "selectedIconPath": "./images/meAct.png"
+      }
+    ]
+  },
+  "entryPagePath": "pages/map/index/index"
+}

@@ -1,0 +1,40 @@
+<!-- <view class="searchBar">
+  <input class="searchInput" placeholder="请输入订单编号或目的地" bindinput="searchOrder" />
+</view> -->
+<view class="columnStyle container" bindscrolltoupper="upper" bindscrolltolower="lower">
+    <view class="heightAndWidth">
+        <view class="flexItem columnStyle heightAndWidth totalIncome centers">
+            <label class="totalIncomeNote color999 fontSize10">实付金额合计</label>
+            <label class="totalIncomeValue marginTop10">￥ {{ totalIncome }}</label>
+        </view>
+
+    </view>
+    <scroll-view class="tableView" scroll-y="{{true}}"  wx:if="{{hasData}}"  wx:for="{{ orderList }}" wx:for-item="order">
+        <view class="flexItem rowStyle tableViewCellHeader marginTop10" bindtap="goDetailEvent" data-order-id="{{ order._id }}">
+            <image class="orderImage marginLeft12" ></image>
+            <label class="color54 fontSize12">订单编号: {{ order._id }}</label>
+        </view>
+        <view class="flexItem columnStyle tableViewCell" bindtap="goDetailEvent" data-order-id="{{ order._id }}">
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">目的地</label>
+                <label class="fontSize14">{{ order.name }}</label>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">地址</label>
+                <label class="color54 fontSize12">{{ order.desc }}</label>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">距离</label>
+                <label class="color54 fontSize12">{{ order.distance }}</label>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">打车费</label>
+                <label class="color54 fontSize12">￥ {{ order.taxi_cost }}</label>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">时间戳</label>
+                <label class="color54 fontSize12">{{ order.timestamp }}</label>
+            </view>
+        </view>
+    </scroll-view>
+</view>

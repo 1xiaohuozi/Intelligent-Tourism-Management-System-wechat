@@ -1,0 +1,27 @@
+<view class="columnStyle container" bindscrolltoupper="upper" bindscrolltolower="lower">
+    <scroll-view class="tableView" scroll-y="{{true}}" wx:if="{{hasData}}" wx:for="{{ orderList }}" wx:for-item="order" wx:key="order._id">
+        <view class="flexItem rowStyle tableViewCellHeader marginTop10" bindtap="goDetailEvent" data-order-id="{{ order._id }}">
+            <image class="orderImage marginLeft12" ></image>
+            <label class="color54 fontSize12">订单编号: {{ order._id }}</label>
+        </view>
+        <view class="flexItem columnStyle tableViewCell" bindtap="goDetailEvent" data-order-id="{{ order._id }}">
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">推荐结果</label>
+                <!-- <label class="fontSize14">{{ order.result.result.length > 50 ? order.result.result.slice(0, 50) + '...' : order.result.result }}</label> -->
+                <button style="margin-right: -50px;" bindtap="showDetail" data-content="{{ order.result.result }}" wx:if="{{ order.result.result.length > 50 }}">查看详情</button>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">评分</label>
+                <label class="color54 fontSize12">{{ order.score }}</label>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">用户</label>
+                <label class="color54 fontSize12">{{ order.user }}</label>
+            </view>
+            <view class="flexItem rowStyle marginBottom10 cellStyle">
+                <label class="color54 fontSize12">时间戳</label>
+                <label class="color54 fontSize12">{{ order.timestamp }}</label>
+            </view>
+        </view>
+    </scroll-view>
+</view>

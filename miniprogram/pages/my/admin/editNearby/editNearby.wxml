@@ -1,0 +1,39 @@
+<!-- editNearby.wxml -->
+<view class="container">
+  <form bindsubmit="submitForm">
+    <view class="form-group">
+      <label class="label">名称：</label>
+      <input class="input" type="text" name="name" value="{{ name }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">编号：</label>
+      <input class="input" type="text" name="id" value="{{ id }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">城市：</label>
+      <input class="input" type="text" name="city" value="{{ city }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">地址：</label>
+      <input class="input" type="text" name="desc" value="{{ desc }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">评价星数：</label>
+      <input class="input" type="text" name="eva" value="{{ eva }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">选择图片：</label>
+      <button class="upload-btn" bindtap="chooseImage">选择图片</button>
+      <image class="preview-image" src="{{ img }}"></image>
+    </view>
+    <view class="form-group">
+      <label class="label">纬度：</label>
+      <input class="input" type="text" name="latitude2" value="{{ latitude2 }}" />
+    </view>
+    <view class="form-group">
+      <label class="label">经度：</label>
+      <input class="input" type="text" name="longitude2" value="{{ longitude2 }}" />
+    </view>
+    <button class="submit-btn" formType="submit">提交</button>
+  </form>
+</view>

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "tui-input": "/components/thorui/tui-input/tui-input",
+    "tui-button": "/components/thorui/tui-button/tui-button",
+    "tui-picker": "/components/thorui/tui-picker/tui-picker"
+  },
+  "navigationBarTitleText": "AI推荐结果"
+}

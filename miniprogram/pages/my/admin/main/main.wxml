@@ -1,0 +1,6 @@
+
+<view class="container">
+  <button class="button" bindtap="navigateToAdmin">附近景区管理</button>
+  <button class="button" bindtap="navigateToChangeUserPass">用户账号修改</button>
+  <button class="button" bindtap="navigateToChangePass">管理员账号修改</button>
+</view>

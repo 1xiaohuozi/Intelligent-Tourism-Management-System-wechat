@@ -1,0 +1,89 @@
+page {
+  background-image: url('https://7465-text1-0glgatqoa5f40607-1301916116.tcb.qcloud.la/bjbj.jpg?sign=902697557f5e3459c75a5c030c7eec9a&t=1706662989');
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+.info {
+  width: 94%;
+  padding: 38rpx 24rpx;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  margin: 20rpx auto;
+  background-color: #ffffff;
+  border-radius: 8rpx;
+}
+.gnBox{
+  width: 94%;
+  margin: auto;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.infoLeft {
+  width: 30%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.txImg {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%; /* 设置为50%以将图像变成圆形 */
+  overflow: hidden; /* 隐藏图像的边界以实现圆形效果 */
+}
+
+.infoRight {
+  width: 70%;
+  font-size: 32rpx;
+}
+
+.irItem:nth-child(1) {
+  margin-bottom: 15rpx;
+}
+
+.dis {
+  display: flex;
+  align-items: center;
+}
+
+.sj {
+  width: 20rpx;
+  height: 20rpx;
+  clip-path: polygon(0% 50%, 100% 0%, 100% 100%);
+  margin-right: 10rpx;
+  background-color: rgb(86, 119, 252);
+  margin-right: 20rpx;
+}
+
+
+button {
+  --bg: #f31f07;
+  --text-color: #fff;
+  position: relative;
+  margin-top: 50rpx;
+  width: 100px;
+  height: 50px;
+  border: none;
+  background: var(--bg);
+  color: var(--text-color);
+  padding: 1em;
+  font-weight: bold;
+  text-transform: uppercase;
+  transition: 0.2s;
+  border-radius: 5px;
+  opacity: 0.8;
+  letter-spacing: 1px;
+  box-shadow: #fc250d 0px 7px 2px, #000 0px 8px 5px;
+}
+
+button:hover {
+  opacity: 1;
+}
+
+button:active {
+  top: 4px;
+  box-shadow: #c0392b 0px 3px 2px,#000 0px 3px 5px;
+}

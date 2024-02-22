@@ -1,0 +1,14 @@
+<!-- pages/login/login.wxml -->
+<form bindsubmit="formSubmit">
+  <image src="../../../../images/adminlogin.png" mode="aspectFill" class="logoImg" />
+  <view class="box">
+    <view class="boxTitle dis">
+      <view class="circle b1"></view>登录管理后台
+    </view>
+    <tui-input label="账户" name="username" placeholder="请输入管理员账号" clearable value="{{username}}"></tui-input>
+    <tui-input label="密码" name="password" type="password" placeholder="请输入密码" clearable value="{{password}}"></tui-input>
+  </view>
+  <view class="btnBox">
+    <tui-button width="500rpx" formType="submit" data-type="1">登录</tui-button>
+  </view>
+</form>

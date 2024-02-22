@@ -1,0 +1,19 @@
+<view>
+	<view class="cu-form-group margin-top">
+		<view class="title">头像：</view>
+		<view class="cu-avatar radius bg-gray" bindtap="uploadAvatar">
+  <image style="width: 40px;height: 40px;" wx:if="{{info.avatar}}" src="{{info.avatar}}" class="avatar-image"></image>
+</view>
+	</view>
+  <form bindsubmit="formSubmit">
+    <view class="box">
+      <tui-input label="账号" name="user" placeholder="请输入账号" clearable value="{{info.user}}"></tui-input>
+      <tui-input label="密码" name="pass" type="password" placeholder="请输入密码" clearable value="{{info.pass}}"></tui-input>
+      <tui-input label="手机号" name="phone" placeholder="请输入手机号" clearable value="{{info.phone}}"></tui-input>
+      <tui-input label="居住城市" name="city" placeholder="请输入居住城市" clearable value="{{info.city}}"></tui-input>
+    </view>
+    <tui-button margin="auto" width="97%" formType="submit">修改</tui-button>
+  </form>
+
+  <tui-picker show="{{sexShow}}" pickerData="{{sexList}}" bindhide="sexHide" bindchange="sexChange"></tui-picker>
+</view>

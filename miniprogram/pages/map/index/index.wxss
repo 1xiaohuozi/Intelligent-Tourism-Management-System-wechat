@@ -1,0 +1,208 @@
+.section{
+  height: 30px;
+  width: 100%;
+}
+.search-icon {
+  position: absolute;
+  right: 10px; /* 调整图标距离右边的距离 */
+  top: 50%; /* 使图标垂直居中 */
+  transform: translateY(-50%); /* 使图标垂直居中 */
+  width: 20px; /* 图标宽度 */
+  height: 20px; /* 图标高度 */
+}
+.section input{
+  width:90%;
+  margin:5px auto;
+  border:1px solid #c3c3c3;
+  height:30px;
+  border-radius: 3px;
+  padding: 0 5px;
+}
+.mapTab{
+  margin: 0 0 10rpx 10rpx;
+  color:  #666;
+  font-size:15px;
+  display: flex;
+  flex-direction: row;
+  justify-content:space-around;
+}
+.icon-image{
+  width:100rpx;
+  height:100rpx;
+  margin: 20rpx 70rpx 0;
+}
+.tabText{
+  margin:0 0 0 90rpx;
+}
+.map_container {
+  height: 350px;
+  border-radius: 10px;
+  margin: 10rpx;
+  padding: 10rpx;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* 添加阴影效果 */
+  border: 1px solid #e5e5e5; /* 添加边框 */
+}
+
+.map{
+  width: 100%;
+  height: 100%;
+}
+.map_text{
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0px;
+  height: 80px;
+  background: #fff;
+  padding: 0 15px;
+  z-index: 999; /* 设置一个较高的层级,避免被覆盖遮罩 */
+}
+text{
+  margin: 5px 0;
+  display: block;
+  font-size:12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.h1{
+  margin: 15px 0;
+  font-size:15px;
+}
+
+.map-1{
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 120rpx;
+  background-color: #0c1014;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color:#ffffff;
+  font-size: 34rpx;
+  position: absolute;
+  top:0rpx;
+  right: 40rpx;
+}
+
+.map-1 image{
+  width: 50rpx;
+  height: 50rpx;
+}
+.bottom-buttons {
+  display: flex;
+  align-items: center;
+  margin-top: 10px; /* 按钮与上方内容的间距，根据需要调整 */
+}
+
+.bottom-button {
+  width:  500rpx; /* 按钮的宽度，rpx 是小程序中的相对单位，1rpx 约等于 0.5px */
+  height: 300rpx; /* 按钮的高度，rpx 是小程序中的相对单位，1rpx 约等于 0.5px */
+}
+
+.button1 {
+  margin-left: 3%; /* 第一个按钮与左侧的间距，相对于父元素宽度的百分比 */
+  margin-right: 2%; /* 第一个按钮与第二个按钮的间距，相对于父元素宽度的百分比 */
+  width: 33%; /* 按钮的宽度，相对于父元素宽度的百分比 */
+  height: 400rpx; /* 按钮的高度，rpx 是小程序中的相对单位，1rpx 约等于 0.5px */
+}
+
+.bottom-buttons-right {
+  display: flex;
+  flex-direction: column;
+  width: 60%; /* 按钮的宽度，相对于父元素宽度的百分比 */
+  height: 400rpx; /* 按钮的高度，rpx 是小程序中的相对单位，1rpx 约等于 0.5px */
+}
+.city-location,
+.destination-input,
+.price,
+.start-button {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+}
+.cu-form-group .title {
+  min-width: calc(4em + 30rpx);
+}
+
+
+
+.city-location text,
+.destination-input text,
+.price text {
+  font-size: 28rpx;
+  color: #333;
+}
+
+.city-location text:last-child,
+.destination-input text:last-child {
+  margin-left: 10rpx;
+}
+
+.destination-input input {
+  flex: 1;
+  border: 1rpx solid #ccc;
+  border-radius: 5rpx;
+  padding: 10rpx;
+  font-size: 28rpx;
+}
+
+
+.gray-divider {
+  height: 1rpx; /* 灰色间隔线高度 */
+  background-color: #ccc; /* 灰色间隔线颜色 */
+  margin-top: 20rpx; /* 间隔线与上方元素的间距 */
+  margin-bottom: 5rpx; /* 间隔线与下方元素的间距 */
+}
+.start-button button {
+  display: inline-block; /* 将按钮元素设置为行内块级元素 */
+  width: 300rpx; /* 设置按钮宽度 */
+  height: 60rpx; /* 设置按钮高度 */
+  background-color: #000; /* 背景颜色为黑色 */
+  color: #fff; /* 文字颜色为白色 */
+  border: none; /* 去除边框 */
+  border-radius: 30rpx; /* 圆润边角 */
+  padding: 10rpx 20rpx; /* 设置内边距 */
+  font-size: 30rpx; /* 设置字体大小 */
+}
+.divider {
+  height: 1px; /* 设置分界线高度 */
+  background-color: #e5e5e5; /* 设置分界线颜色 */
+  margin: 0px 0; /* 设置分界线上下间距 */
+  border-top-left-radius: 5px; /* 设置左上角圆弧 */
+  border-top-right-radius: 5px; /* 设置右上角圆弧 */
+}
+.down-arrow {
+  width: 15px; /* 设置宽度 */
+  height: 15px; /* 设置高度 */
+}
+/*底部空白按钮*/
+.bottom-button5 {
+  width:  500rpx; /* 按钮的宽度 */
+  height: 200rpx; /* 按钮的高度 */
+  background-color: rgba(255, 255, 255, 0); /* 设置为完全透明 */
+}
+.destination-input {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0px; /* 调整图标在输入框内部的位置 */
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.destination-input input {
+  padding-left: 20px; /* 调整输入框的左内边距，以容纳图标 */
+  width: 470rpx; /* 调整输入框的宽度 */
+}
+
+
+
+
+
+
+
+
