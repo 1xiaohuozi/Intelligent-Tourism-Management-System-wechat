@@ -42,14 +42,14 @@ Page({
     
     try {
       // 查询原用户信息
-      const queryResult = await db.collection('admin').where({
+      const queryResult = await db.collection('zyzl_admin').where({
         username: oldUser,
         password: oldPass
       }).get();
 
       // 如果查询到原用户信息，则执行修改操作
       if (queryResult.data.length > 0) {
-        await db.collection('admin').where({
+        await db.collection('zyzl_admin').where({
           username: oldUser
         }).update({
           data: {

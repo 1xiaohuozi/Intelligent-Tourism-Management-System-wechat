@@ -32,9 +32,9 @@
         <view class="eva">评价{{ item.eva }}分</view>
       </view>
 
-      <view class="addr">
+      <!-- <view class="addr">
         <view class="txt">价格：{{ item.price }}元</view>
-      </view>
+      </view> -->
       <!-- 分割线 -->
       <view class="divLine"></view>
     </view>

@@ -15,15 +15,7 @@ Page({
     info: {
       user: '',
       pass: '',
-      age: '',
-      sex: '',
-      career: '',
-      budget: '',
-      bodyState: '',
-      toPlace: '',
-      phone: '',
       confirmPass: '', // 新增确认密码字段
-      city: '',
       avatar: '' // 新增的头像路径属性
     }
   },
@@ -35,7 +27,7 @@ Page({
     // 定义特殊字符的正则表达式
     var specialChars = /[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~\u4e00-\u9fa5]/;
   
-    if (info.user !== '' && info.pass !== '' && info.age !== '' && info.sex !== '' && info.career !== '' && info.budget !== '' && info.bodyState !== '' && info.toPlace !== '' && info.phone !== '' ) {
+    if (info.user !== '' && info.pass !== '' && info.age !== '' && info.sex !== '' && info.career !== '' && info.budget !== '' && info.bodyState !== '' && info.toPlace !== '' ) {
       if (info.user.length >= 6 && info.pass.length >= 6) { // 简单校验，账号密码长度必须大于等于6
         if (!specialChars.test(info.user)) { // 验证用户账号是否包含特殊字符
           if (info.pass === confirmPassword) { // 验证两次密码是否一致
@@ -86,9 +78,7 @@ Page({
     try {
       if (this.data.info.avatar !== '') {
         userInfo.avatar = this.data.info.avatar;
-
       }
-
       
       // 调用注册方法
       const result = await register(userInfo);
@@ -98,11 +88,13 @@ Page({
           title: '注册成功',
           icon: 'success'
         });
-        setTimeout(() => {
-          wx.navigateBack({
-            delta: 1
-          });
-        }, 1500);
+          // 在注册成功后延迟 1 秒跳转到登录页面
+setTimeout(() => {
+  wx.navigateTo({
+    url: `/pages/my/login/login?user=${userInfo.user}&pass=${userInfo.pass}`
+  });
+}, 1000);
+
       } else {
         wx.showToast({
           title: '账户已被注册',

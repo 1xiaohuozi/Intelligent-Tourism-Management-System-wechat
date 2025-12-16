@@ -45,7 +45,7 @@ deleteNearby(event) {
       if (res.confirm) {
         // 用户点击确定删除
         const db = wx.cloud.database();
-        const nearbyCollection = db.collection('nearbylist');
+        const nearbyCollection = db.collection('zyzl_nearbylist');
         // 调用数据库 API 删除对应 id 的附近景点信息
         nearbyCollection.doc(nearbyId).remove({
           success: res => {

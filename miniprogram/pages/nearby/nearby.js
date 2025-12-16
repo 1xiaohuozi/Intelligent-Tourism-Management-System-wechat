@@ -59,11 +59,11 @@ Page({
     });
   },
   getNearbyList() {
-    wx.showToast({
-      title: '加载中ᕙ(• ॒ ູ•)ᕘ',
-      icon: 'loading',
-      duration:1500
-    })
+    // 显示加载状态
+    this.setData({
+      loadModal: true
+    });
+  
     wx.cloud.callFunction({
       name: "nearbylist",
     }).then(res => {
@@ -72,9 +72,18 @@ Page({
       this.setData({
         nearbyList: res.result
       });
-      console.log(res.result.eva)
+      console.log(res.result.eva);
+  
+      // 关闭加载状态
+      this.setData({
+        loadModal: false
+      });
     }).catch(err => {
       console.error('获取附近景点数据失败：', err);
+      // 关闭加载状态
+      this.setData({
+        loadModal: false
+      });
     });
   },
   inputChange(e) {

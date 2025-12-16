@@ -1,4 +1,40 @@
 const amap = require("../../util/amap");
+// 获取当前时间
+var currentTime = new Date();
+
+// 判断上午或下午
+var meridiem = currentTime.getHours() < 12 ? '上午' : '下午';
+
+// 将当前时间格式化为你想要的格式，比如 yyyy-MM-dd HH:mm:ss
+var year = currentTime.getFullYear();
+var month = currentTime.getMonth() + 1;
+var date = currentTime.getDate();
+var hours = currentTime.getHours();
+var minutes = currentTime.getMinutes();
+var seconds = currentTime.getSeconds();
+
+// 格式化时间，确保月、日、时、分、秒始终为两位数
+if (month < 10) {
+    month = '0' + month;
+}
+if (date < 10) {
+    date = '0' + date;
+}
+if (hours < 10) {
+    hours = '0' + hours;
+}
+if (minutes < 10) {
+    minutes = '0' + minutes;
+}
+if (seconds < 10) {
+    seconds = '0' + seconds;
+}
+
+// 将时间拼接成字符串，形如 "2024-03-11 14:30:00"
+var time = year + '-' + month + '-' + date + ' ' + hours + ':' + minutes + ':' + seconds;
+
+
+
 
 Page({
   data: {
@@ -13,6 +49,8 @@ Page({
     latitude: 30.67, // 成都市中心点
     longitude: 104.06, // 成都市中心点
     feedback: '', // 低分原因
+    time:time,
+    meridiem: meridiem
   },
   onShow() {
     this.setData({ user: wx.getStorageSync('user') || '' });
@@ -89,32 +127,94 @@ Page({
     });
   },
 
+  showFeedbackDialog() {
+    wx.showModal({
+      title: '反馈信息',
+      editable:true,//显示输入框
+      placeholderText:'请输入不满意的原因',//显示输入框提示信息             
+      showCancel: true, // 显示取消按钮
+      success: (modalRes) => {
+        if (modalRes.confirm) {
+          // 用户点击确定时，modalRes.content 是用户填写的原因
+          this.setData({ feedback: modalRes.content });
+          this.getToken2();
 
-  getToken2() {
-    wx.showToast({
-      title: '正在处理中๑ᵒᯅᵒ๑',
-      icon: 'loading',
-      duration: 6000
+        } else {
+          // 用户点击取消时，不执行任何操作
+        }
+      }
     });
-
-    wx.request({
-      url: this.data.url_token,
-      method: "POST",
-      header: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      success: res => {
-        const access_token = res.data.access_token;
-        const url_chat = "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/eb-instant?access_token=" + access_token;
-        const payload = {
-          messages: [{
-            role: "user",
-            content: "这个推荐路线用户不满意：" + this.data.result + "，                                              不满意的原因是：" + this.data.feedback + "，请优化这个结果并重新生成推荐结果"+"，格式要求参考："+this.data.text
-          }]
-        };
-
+  },
+  
+  getToken2() {
+    const user = wx.getStorageSync('user'); // 从 Storage 中获取用户信息
+  
+    if (!user) {
+      wx.showModal({
+        title: '提示',
+        content: '请先登录',
+        showCancel: false,
+        success(res) {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/my/login/login'
+            });
+          }
+        }
+      });
+      return;
+    }
+  
+    const db = wx.cloud.database();
+    const orderCollection = db.collection('zyzl_recommandorder');
+  
+    // 查询数据库，按时间戳倒序排序，取第一条数据
+    orderCollection.where({
+      user: user
+    }).orderBy('timestamp', 'desc').limit(1).get().then(res => {
+      if (res.data.length > 0) {
+        const lastRecommendTime = new Date(res.data[0].timestamp).getTime();
+        const now = Date.now();
+        const elapsedTime = now - lastRecommendTime;
+        const remainingTime =  2 * 60 * 1000 - elapsedTime; // 10分钟对应的毫秒数减去已过去的时间
+  
+        // 如果距离上次推荐时间不足 10 分钟，则不执行后续操作
+        if (elapsedTime <  2 * 60 * 1000) {
+          const remainingMinutes = Math.floor(remainingTime / (1000 * 60));
+          const remainingSeconds = Math.floor((remainingTime / 1000) % 60);
+          wx.showToast({
+            title: '服务器冷却时间还剩 ' + remainingMinutes + ' 分钟 ' + remainingSeconds + ' 秒',
+            icon: 'none'
+          });
+          return;
+        }
+        
+        // 更新上次推荐时间为获取到的时间戳值
+        this.setData({ lastRecommendTime });
+        
+        // 显示加载弹窗
+        this.setData({
+          loadModal: true
+        });
+  
         wx.request({
+          url: this.data.url_token,
+          method: "POST",
+          header: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          success: res => {
+            const access_token = res.data.access_token;
+            const url_chat = "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/eb-instant?access_token=" + access_token;
+            const payload = {
+              messages: [{
+                role: "user",
+                content: "这个推荐路线用户不满意：【" + this.data.result + "】，不满意的原因是：【" + this.data.feedback + "】，请优化这个结果并重新生成推荐结果" + "，格式要求参考：【" + this.data.text + "】"
+              }]
+            };
+  
+            wx.request({
               url: url_chat,
               method: "POST",
               data: payload,
@@ -124,10 +224,15 @@ Page({
                 this.setData({
                   result: res.data.result
                 });
+               
                 this.setData({
                   timestamp: new Date() // 设置时间戳
                 });
-                this.saveRecommendOrder(res.data); // 存储推荐订单到云数据库
+                this.saveRecommendOrder(res.data); 
+                // 显示加载弹窗
+                this.setData({
+                  loadModal: false
+                });
                 wx.showToast({
                   title: '二次推荐成功',
                   icon: 'success'
@@ -142,8 +247,23 @@ Page({
             });
           },
         });
+      } else {
+        console.error('未找到匹配用户的推荐订单数据');
+      }
+    }).catch(err => {
+      console.error('获取推荐订单数据失败', err);
+      wx.showToast({
+        title: '获取推荐订单数据失败，请重试',
+        icon: 'none'
+      });
+    });
   },
-  saveRecommendOrder(userinfo, result) {
+  
+  getClass: function(index) {
+    var classArray = ['bg-green shadow-blur', 'bg-grey shadow-blur', 'bg-blue content', 'bg-cyan content']; // 定义不同的 class 数组
+    return classArray[index % classArray.length]; // 返回对应索引的 class
+  },
+  saveRecommendOrder(result) {
     const db = wx.cloud.database();
     const orderCollection = db.collection('zyzl_recommandorder');
     const orderData = {
@@ -179,13 +299,36 @@ Page({
         }).get().then(res => {
           if (res.data.length > 0) {
             nearbyList.push(res.data[0]); // 将搜索到的景点信息添加到 nearbyList 中
-          }
-          // 更新页面数据
-          this.setData({ nearbyList });
-          // console.log('景点数据:', nearbyList);
 
-          // 请求成功后调用initMap方法
-          this.initMap();
+            // 获取最新的一条数据并存入数据库
+            db.collection('zyzl_recommandorder').where({
+              user: _.eq(this.data.user) // 匹配用户
+            }).orderBy('timestamp', 'desc').limit(1).get().then(recommandRes => {
+              if (recommandRes.data.length > 0) {
+                const latestData = recommandRes.data[0]; // 获取最新的一条数据
+                // 更新数据库中的最新数据的 nearbyList 字段
+                db.collection('zyzl_recommandorder').doc(latestData._id).update({
+                  data: {
+                    nearbyList: nearbyList
+                  },
+                  success: function(updateRes) {
+                    console.log('成功更新数据库中最新数据的 nearbyList 字段', updateRes);
+                  },
+                  fail: function(error) {
+                    console.error('更新数据库中最新数据的 nearbyList 字段失败', error);
+                  }
+                });
+              }
+              // 更新页面数据
+              this.setData({ nearbyList });
+              // console.log('景点数据:', nearbyList);
+
+              // 请求成功后调用initMap方法
+              this.initMap();
+            }).catch(err => {
+              console.error('获取最新数据失败', err);
+            });
+          } 
         }).catch(err => {
           console.error('搜索景点信息失败', err);
         });
@@ -214,22 +357,21 @@ Page({
 
     // 设置地图标记点
     this.setData({ markers });
-    console.log('景点标记',this.data.markers)
     // 绘制地图路线
     this.drawRoute();
   },
 
   drawRoute() {
-    // 获取附近景点信息和用户当前位置
     const nearbyList = this.data.nearbyList;
-    const polylines = this.data.polylines; // 存储所有路线
+    const polylines = []; // 存储所有路线
+  
+    const promises = [];
   
     for (let i = 0; i < nearbyList.length - 1; i++) {
       const origin = `${nearbyList[i].longitude2},${nearbyList[i].latitude2}`;
       const destination = `${nearbyList[i + 1].longitude2},${nearbyList[i + 1].latitude2}`;
   
-      // 使用高德地图API获取导航路线信息
-      amap.getRoute(origin, destination, "getDrivingRoute")
+      const promise = amap.getRoute(origin, destination, "getDrivingRoute")
         .then(route => {
           const points = route.paths[0].steps.reduce((acc, step) => {
             const polyline = step.polyline.split(';');
@@ -239,66 +381,64 @@ Page({
             }));
           }, []);
   
-          // 将当前路线添加到数组中
           polylines.push({
             points,
             color: "#0091ff",
             width: 6
           });
-  
-          // 当所有路线都获取到时，设置polyline的值
-          if (polylines.length === nearbyList.length - 1) {
-            this.setData({
-              polylines: polylines
-            });
-          }
         })
         .catch(error => {
           console.error('绘制路线失败', error);
         });
+  
+      promises.push(promise);
     }
+  
+    Promise.all(promises)
+      .then(() => {
+        this.setData({
+          polylines: polylines
+        });
+      })
+      .catch(error => {
+        console.error('Promise.all 失败', error);
+      });
   },
   
 
-  onUnload() {
-    wx.showModal({
-      title: '评分',
-      content: '请为本次推荐结果进行评分（1-5分）',
-      success: (res) => {
-        if (res.confirm) {
-          wx.showActionSheet({
-            itemList: ['1分', '2分', '3分', '4分', '5分'],
-            success: (res) => {
-              const score = res.tapIndex + 1; // 将用户选择的评分转为 1-5 的数字
-              if (score === 1 || score === 2) {
-                // 如果是1分或2分，弹出输入框让用户填写低分原因
-                wx.showModal({
-                  title: '低分原因（方便后续改进，感谢大佬支持）',
-                  editable:true,//显示输入框
-                  placeholderText:'请输入不满意的原因',//显示输入框提示信息             
-                  showCancel: true, // 显示取消按钮
-                  success: (modalRes) => {
-                    if (modalRes.confirm) {
-                      // 用户点击确定时，modalRes.content 是用户填写的原因
-                      this.setData({ feedback: modalRes.content });
-                      // 提交评分和低分原因
-                      this.submitScore(score);
-
-                    } else {
-                      // 用户点击取消时，不执行任何操作
-                    }
-                  }
-                });
-              } else {
-                // 其他评分直接提交评分
-                this.submitScore(score);
-              }
-            }
-          });
-        }
-      }
-    });
-  },
+  // onUnload() {
+  //   wx.showActionSheet({
+  //     itemList: ['5分 ★★★★★', '4分 ★★★★☆', '3分 ★★★☆☆', '2分 ★★☆☆☆', '1分 ★☆☆☆☆'],
+  //     success: (res) => {
+  //       const score = 5 - res.tapIndex; // 将用户选择的评分转为 1-5 的数字
+  //       if (score === 1 || score === 2) {
+  //         // 如果是1分或2分，弹出输入框让用户填写低分原因
+  //         wx.showModal({
+  //           title: '低分原因（填写后可以二次推荐更合适的方案哦）',
+  //           editable: true, //显示输入框
+  //           placeholderText: '请输入不满意的原因', //显示输入框提示信息
+  //           showCancel: true, // 显示取消按钮
+  //           success: (modalRes) => {
+  //             if (modalRes.confirm) {
+  //               // 用户点击确定时，modalRes.content 是用户填写的原因
+  //               this.setData({ feedback: modalRes.content });
+  //               // 提交评分和低分原因
+  //               this.submitScore(score);
+  
+  //             } else {
+  //               // 用户点击取消时，不执行任何操作
+  //             }
+  //           }
+  //         });
+  //       } else {
+  //         // 其他评分直接提交评分
+  //         this.submitScore(score);
+  //       }
+  //     }
+  //   });
+  // },
+  
+  
   
   submitScore(score) {
     const db = wx.cloud.database();

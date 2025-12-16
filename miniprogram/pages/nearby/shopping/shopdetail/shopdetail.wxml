@@ -1,8 +1,8 @@
-<view class="container">
+<!-- <view class="container"> -->
  <!-- 轮播图区域 -->
- <swiper class="swiper-container" indicator-dots indicator-color="#fff" autoplay interval="3000" circular>
+ <!-- <swiper class="swiper-container" indicator-dots indicator-color="#fff" autoplay interval="3000" circular> -->
     <!-- 轮播项 -->
-    <swiper-item>
+    <!-- <swiper-item>
       <view class="item">
         <image src="{{nearbyDetail.img1}}" mode="aspectFill"></image>
       </view>
@@ -17,10 +17,10 @@
         <image src="{{nearbyDetail.img3}}"  mode="aspectFill"></image>
       </view>
     </swiper-item>
-  </swiper>
+  </swiper> -->
 
   <!-- 景点信息 -->
-  <view class="info">
+  <!-- <view class="info">
     <text class="name">{{ nearbyDetail.shopname }}</text>
     <view class="gray-divider"></view>
     <text class="address" user-select="true">价格：{{ nearbyDetail.price }}元</text>
@@ -33,11 +33,11 @@
     </view>
     <view class="gray-divider"></view>
     <text class="introduction"  user-select="true">{{ nearbyDetail.introduction }}</text>
-    <view class="gray-divider"></view>
+    <view class="gray-divider"></view> -->
     <!-- 使用 Flexbox 布局将按钮水平排列 -->
 
-      <button type="primary" bindtap="shop">购买</button>
+      <!-- <button type="primary" bindtap="shop">购买</button> -->
 
   
-  </view>
-</view>
+  <!-- </view>
+</view> -->

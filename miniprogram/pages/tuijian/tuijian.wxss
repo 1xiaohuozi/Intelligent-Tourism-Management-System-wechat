@@ -115,7 +115,7 @@ page {
   margin-left: 18rpx;
   position: relative;
   width: 96%;
-  height: 450rpx;
+  height: 280rpx;
 }
 
 .view .img image {
@@ -168,7 +168,7 @@ page {
 .addr .txt {
   width: 100%;
   font-size: 28rpx;
-  color: #8b8b8b;
+  color: #000000;
   align-items: center;
 }
 
@@ -217,7 +217,10 @@ page {
   width: 20%;
   height: 10px;
 }
-
+.map2{
+  width:100%;
+  height:500px;
+}
 .view {
   padding-top: 20rpx;
   padding-bottom: 0rpx;

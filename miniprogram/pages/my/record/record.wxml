@@ -11,8 +11,8 @@
                 <button style="margin-right: -50px;" bindtap="showDetail" data-content="{{ order.result.result }}" wx:if="{{ order.result.result.length > 50 }}">查看详情</button>
             </view>
             <view class="flexItem rowStyle marginBottom10 cellStyle">
-                <label class="color54 fontSize12">评分</label>
-                <label class="color54 fontSize12">{{ order.score }}</label>
+                <label class="color54 fontSize12">反馈信息</label>
+                <label class="color54 fontSize12">{{ order.feedback }}</label>
             </view>
             <view class="flexItem rowStyle marginBottom10 cellStyle">
                 <label class="color54 fontSize12">用户</label>

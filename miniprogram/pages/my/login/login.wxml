@@ -1,21 +1,16 @@
-<!-- login.wxml -->
-
 <form bindsubmit="formSubmit">
   <image src="../../../images/tx.png" mode="aspectFill" class="logoImg" />
   <view class="box">
     <view class="boxTitle dis">
-      <view class="circle b1"></view>登录/注册
+      <view class="circle b1"></view>登录
     </view>
-    <tui-input label="账户" name="user" placeholder="请输入手机号" clearable value="{{info.user}}"></tui-input>
+    <tui-input label="账户" name="user" placeholder="请输入账号" clearable value="{{info.user}}"></tui-input>
     <tui-input label="密码" name="pass" type="password" placeholder="请输入密码" clearable value="{{info.pass}}"></tui-input>
   </view>
   <view class="btnBox">
     <tui-button width="500rpx" formType="submit" data-type="1">登录</tui-button>
-    <tui-button width="180rpx" formType="submit"  type="gray-primary" bind:click="redirectToRegister">注册</tui-button>
-
   </view>
-  <view style="display: flex; justify-content: center;">
-    <button class="bottom " bindtap="wxLogin"type='primary'>微信一键登录</button><!-- 授权登录按钮 -->
+  <view class="center">
+  <text class="registerText" bindtap="redirectToRegister">还没有账号？点我注册</text>
 </view>
-
 </form>

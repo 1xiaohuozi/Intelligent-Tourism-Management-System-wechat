@@ -8,7 +8,25 @@
     <view class="irItem">{{user ? user : '暂未登录'}}</view>
   </view>
 </view>
-
+<view class="gnBox2">
+<view class="padding flex text-center text-grey bg-white shadow-warp">
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-orange">{{userTotal}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-attentionfill"></text> 用户数</view>
+    </view>
+    <view class="flex flex-sub flex-direction solid-right">
+      <view class="text-xxl text-blue">{{starCount}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-favorfill"></text> 收藏数</view>
+    </view>
+    <view class="flex flex-sub flex-direction">
+      <view class="text-xxl text-green">{{forksCount}}</view>
+      <view class="margin-top-sm">
+        <text class="cuIcon-fork"></text> 使用量</view>
+    </view>
+  </view>
+</view>
 <view class="gnBox">
   <tui-list-view color="#777">
     <navigator wx:if="{{user}}" url="/pages/my/record/record">
@@ -37,11 +55,11 @@
     <view class="dis">
       <view class="sj"></view>
       <text class="cuIcon-newshot text-black "style="font-size: 40rpx; margin-right: 5px;"></text>
-      打车账单
+      打车记录
     </view>
   </tui-list-cell>
 </navigator>
-<navigator wx:if="{{user}}" url="/pages/my/shopcart/shopcart">
+<!-- <navigator wx:if="{{user}}" url="/pages/my/shopcart/shopcart">
   <tui-list-cell hover="{{false}}" arrow="{{true}}">
     <view class="dis">
       <view class="sj"></view>
@@ -49,7 +67,8 @@
       购物清单
     </view>
   </tui-list-cell>
-</navigator>
+</navigator> -->
+
 <!-- <navigator url="/pages/my/payment/payment">
     <tui-list-cell hover="{{false}}" arrow="{{true}}" >
       <view class="dis">
@@ -76,6 +95,17 @@
       </view>
     </tui-list-cell>
   </navigator>
+
+    <navigator  url="/pages/feedback/feedback">
+    <tui-list-cell hover="{{false}}" arrow="{{true}}" >
+      <view class="dis" >
+        <view class="sj"></view>
+        <text class="cuIcon-writefill text-black" style="font-size: 40rpx; margin-right: 5px;" ></text>
+        意见反馈
+      </view>
+    </tui-list-cell>
+  </navigator>
+  
   <navigator  url="/pages/my/aboutus/aboutus">
     <tui-list-cell hover="{{false}}" arrow="{{true}}" >
       <view class="dis">
@@ -86,5 +116,5 @@
     </tui-list-cell>
   </navigator>
   </tui-list-view>
-  <button wx:if ="{{user}}"bindtap="showLogoutConfirm">退出登录</button>
+  <button  wx:if ="{{user}}"bindtap="showLogoutConfirm">退出登录</button>
 </view>

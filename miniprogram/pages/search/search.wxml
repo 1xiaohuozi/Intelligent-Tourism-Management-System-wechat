@@ -1,4 +1,6 @@
 <view class="jxBox">
+ <!-- 加载中的遮罩层 ，加载过程禁止其他交互-->
+  <view class='loading-mask' wx:if="{{loadModal}}"></view>
   <view class="t4 dis">
     <view class="circle b1"></view>
     填写信息
@@ -6,26 +8,59 @@
   
   <form bindsubmit="formSubmit">
     <view class="box">
-      <tui-input label="年龄" type="number" name="age" placeholder="请选择年龄" disabled value="{{info.age}}" bindtap="openAgePicker"></tui-input>
-      <tui-input label="性别" name="sex" placeholder="请选择性别" disabled value="{{info.sex}}" bind:tap="openSexFn"></tui-input>
-      <tui-input label="职业" name="career" placeholder="请选择职业" disabled value="{{info.career}}" bindtap="openCareerPicker"></tui-input>
-      <tui-input label="预算" name="budget" placeholder="请选择预算(元)" disabled value="{{info.budget}}" bindtap="openBudgetPicker"></tui-input>
-      <tui-input label="身体情况" name="bodyState" placeholder="请选择身体情况" disabled value="{{info.bodyState}}" bindtap="openBodyStatePicker"></tui-input>
-      <tui-input label="爱好" name="likes" placeholder="请输入爱好，可填写多项" clearable value="{{info.likes}}"></tui-input>
-      <tui-input label="不喜欢" name="dislike" placeholder="填写不喜欢的事务，可填写多项" clearable value="{{info.dislike}}"></tui-input>
-<tui-input label="曾去景点" name="his_go" placeholder="请输入曾去景点" clearable value="{{info.his_go}}"></tui-input>
+    
+ <tui-input label="年龄*" type="number" name="age" placeholder="请选择年龄" disabled value="{{info.age}}" bindtap="openAgePicker"></tui-input>
+<tui-input label="性别*" name="sex" placeholder="请选择性别" disabled value="{{info.sex}}" bind:tap="openSexFn"></tui-input>
+<tui-input label="职业*" name="career" placeholder="请选择职业" disabled value="{{info.career}}" bindtap="openCareerPicker"></tui-input>
+<tui-input label="预算*" name="budget" placeholder="请选择预算(元)" disabled value="{{info.budget}}" bindtap="openBudgetPicker"></tui-input>
+<tui-input label="身体情况*" name="bodyState" placeholder="请选择身体情况" disabled value="{{info.bodyState}}" bindtap="openBodyStatePicker"></tui-input>
+<tui-input label="爱好" name="likes" placeholder="(选填)兴趣爱好，可填写多项" clearable value="{{info.likes}}"></tui-input>
+<tui-input label="不喜欢" name="dislike" placeholder="(选填)不喜欢的事物，可填写多项" clearable value="{{info.dislike}}"></tui-input>
+<tui-input label="曾去景点" name="his_go" placeholder="(选填)曾去景点，可填写多项" clearable value="{{info.his_go}}"></tui-input>
+
 
     </view>
 
-    <tui-button margin="auto" width="97%" formType="submit">AI智能推荐</tui-button>
+    <tui-button margin="auto" width="97%" formType="submit" class="button-with-icon">
+  <view class="button-content">
+    <icon class="cuIcon-top" size="25" color="#888888"></icon>
+    <text class="button-text">AI智能推荐</text>
+  </view>
+</tui-button>
+<view class='cu-load load-modal' wx:if="{{loadModal}}">
+  <!-- <view class='cuIcon-emojifill text-orange'></view> -->
+  <image src='../../images/logo.png' class='png' mode='aspectFit'></image>
+  <view class='gray-text'>加载中</view>
+</view>
+    
   </form>
   <!-- <text>{{result}}</text> -->
   <!-- <view wx:if="loadingModalVisible==='1'" class="circle-spin">
    <text>加载中</text>
  </view> -->
 </view>
+<view class="bg-img bg-mask padding-tb-xl" style="background-image: url('https://7465-test1-2gmtjo9ua58fe54a-1317526129.tcb.qcloud.la/%E9%99%84%E8%BF%91%E6%99%AF%E7%82%B9%E5%9B%BE%E7%89%87/backimage.png?sign=784c0d0e1ed2e1cabf1f06067771275a&t=1710241244');height: 320rpx; margin-top: -27px;">
+  <navigator  bindtap="goToLastRecommend">
+    <view class="padding-xl text-white">
+      
+      <view class="padding-xs text-xl">
+        <icon class="cuIcon-right" size="25" color="#888888"></icon>
+        回到上次推荐
+      </view>
+      <view class="padding-xs">
+        Back to last recommendation
+      </view>
+    </view>
+  </navigator>
+</view>
+
+
+
+
 
 <!--弹窗选择器-->
+
+
 <tui-picker show="{{sexShow}}" pickerData="{{sexList}}" bindhide="sexHide" bindchange="sexChange"></tui-picker>
 <tui-picker show="{{careerShow}}" pickerData="{{careerList}}" bindhide="careerHide" bindchange="careerChange"></tui-picker>
 <tui-picker show="{{ageShow}}" pickerData="{{ageList}}" bindhide="ageHide" bindchange="ageChange"></tui-picker>

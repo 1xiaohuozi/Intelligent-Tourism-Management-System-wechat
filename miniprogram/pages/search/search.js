@@ -90,21 +90,6 @@ Page({
   },
 
   formSubmit(e) {
-    var now = Date.now();
-    var lastRecommendTime = this.data.lastRecommendTime;
-  
-    // 如果距离上次推荐时间不足 30 秒，则不执行后续操作
-    if (now - lastRecommendTime < 10 * 1000) {
-      wx.showToast({
-        title: '请勿频繁操作（冷却10s）',
-        icon: 'none'
-      });
-      return;
-    }
-  
-    // 更新上次推荐时间为当前时间
-    this.setData({ lastRecommendTime: now });
-  
     // 检查用户是否已登录
     const user = wx.getStorageSync('user');
     if (!user) {
@@ -123,19 +108,85 @@ Page({
       return;
     }
   
-    // 检查表单是否完整
-    var info = e.detail.value;
-    if (info.age != '' && info.sex != '' && info.career != '' && info.budget != '' && info.bodyState != '') {
-      info.user = user;
-      this.getToken(info);
+    const db = wx.cloud.database();
+    const orderCollection = db.collection('zyzl_recommandorder');
+  
+    // 查询数据库，按时间戳倒序排序，取第一条数据
+    orderCollection.where({
+      user: user
+    }).orderBy('timestamp', 'desc').limit(1).get().then(res => {
+      if (res.data.length > 0) {
+        const lastRecommendTime = new Date(res.data[0].timestamp).getTime();
+        const now = Date.now();
+        const elapsedTime = now - lastRecommendTime;
+        const remainingTime = 10 * 60 * 1000 - elapsedTime; // 10分钟对应的毫秒数减去已过去的时间
+        
+        // 如果距离上次推荐时间不足 10 分钟，则不执行后续操作
+        if (elapsedTime < 10 * 60 * 1000) {
+          const remainingMinutes = Math.floor(remainingTime / (1000 * 60));
+          const remainingSeconds = Math.floor((remainingTime / 1000) % 60);
+          wx.showToast({
+            title: '冷却时间还剩 ' + remainingMinutes + ' 分钟 ' + remainingSeconds + ' 秒',
+            icon: 'none'
+          });
+          return;
+        }
+        // 更新上次推荐时间为获取到的时间戳值
+        this.setData({ lastRecommendTime });
+  
+        // 继续执行表单提交操作
+        const info = e.detail.value;
+        if (info.age != '' && info.sex != '' && info.career != '' && info.budget != '' && info.bodyState != '') {
+          info.user = user;
+          this.getToken(info);
+        } else {
+          wx.showToast({
+            title: '必填项不能为空',
+            icon: 'none'
+          });
+        }
+      } else {
+        console.log('未找到匹配用户的推荐订单数据');
+        
+        // 新用户执行表单提交操作
+        const info = e.detail.value;
+        if (info.age != '' && info.sex != '' && info.career != '' && info.budget != '' && info.bodyState != '') {
+          info.user = user;
+          this.getToken(info);
+        } else {
+          wx.showToast({
+            title: '必填项不能为空',
+            icon: 'none'
+          });
+        }
+      }
+    }).catch(err => {
+      console.error('获取推荐订单数据失败', err);
+    });
+  },
+  
+  goToLastRecommend() {
+    const user = wx.getStorageSync('user');
+    if (!user) {
+      wx.showModal({
+        title: '提示',
+        content: '请先登录',
+        showCancel: false,
+        success(res) {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/my/login/login'
+            });
+          }
+        }
+      });
     } else {
-      wx.showToast({
-        title: '必填项不能为空',
-        icon: 'none'
+      wx.navigateTo({
+        url: '/pages/search/lasttime/lasttime'
       });
     }
-  },  
-
+  },
+  
   getToken: function(userinfo) {
     // 弹窗确认执行操作
     wx.showModal({
@@ -143,85 +194,82 @@ Page({
       content: '是否确认信息正确？',
       success: (modalRes) => {
         if (modalRes.confirm) {
-          // 清除之前的定时器
-          if (this.data.timer) {
-            clearTimeout(this.data.timer);
+          const user = wx.getStorageSync('user');
+          if (!user) {
+            wx.showModal({
+              title: '提示',
+              content: '请先登录',
+              showCancel: false,
+              success(res) {
+                if (res.confirm) {
+                  wx.navigateTo({
+                    url: '/pages/my/login/login'
+                  });
+                }
+              }
+            });
+            return;
           }
   
-          // 设置定时器，延迟执行函数
+          // 显示加载弹窗
           this.setData({
-            timer: setTimeout(() => {
-              const user = wx.getStorageSync('user');
-              if (!user) {
-                wx.showModal({
-                  title: '提示',
-                  content: '请先登录',
-                  showCancel: false,
-                  success(res) {
-                    if (res.confirm) {
-                      wx.navigateTo({
-                        url: '/pages/my/login/login'
-                      });
-                    }
-                  }
-                });
-                return;
-              }
-              wx.showToast({
-                title: '已提交，请稍等',
-                icon: 'loading',
-                duration: 6000
-              });
+            loadModal: true
+          });
+  
+          wx.request({
+            url: this.data.url_token,
+            method: "POST",
+            header: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json'
+            },
+            success: res => {
+              const access_token = res.data.access_token;
+              const url_chat = "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/eb-instant?access_token=" + access_token;
+              const payload = {
+                messages: [{
+                  role: "user",
+                  content: "现在你是一个来成都旅游的游客，你的个人信息是：[性别: " + userinfo.sex + "，年龄：" + userinfo.age + "岁，职业：" + userinfo.career + "，预算：" + userinfo.budget + "，健康状况：[" + userinfo.bodyState + "]。你的爱好排序是：[" + userinfo.likes + "]，你不喜欢的事务是：[" + userinfo.dislike + "]，曾去景点：[" + userinfo.his_go + "]。" + this.data.text + ""
+                }]
+              };
               wx.request({
-                url: this.data.url_token,
+                url: url_chat,
                 method: "POST",
-                header: {
-                  'Content-Type': 'application/json',
-                  'Accept': 'application/json'
-                },
+                data: payload,
+                header: { 'Content-Type': 'application/json' },
                 success: res => {
-                  const access_token = res.data.access_token;
-                  const url_chat = "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/eb-instant?access_token=" + access_token;
-                  const payload = {
-                    messages: [{
-                      role: "user",
-                      content: "现在你是一个来成都旅游的游客，你的个人信息是：[性别: " + userinfo.sex + "，年龄：" + userinfo.age + "岁，职业：" + userinfo.career + "，预算：" + userinfo.budget + "，健康状况：[" + userinfo.bodyState + "]。你的爱好排序是：[" + userinfo.likes + "]，你不喜欢的事务是：[" + userinfo.dislike + "]，曾去景点：[" + userinfo.his_go + "]。" + this.data.text + ""
-                    }]
-                  };
-                  wx.request({
-                    url: url_chat,
-                    method: "POST",
-                    data: payload,
-                    header: { 'Content-Type': 'application/json' },
-                    success: res => {
-                      console.log(res.data);
-                      this.setData({
-                        result: res.data.result
-                      });
-                      this.setData({
-                        timestamp: new Date() // 设置时间戳
-                      });
-                      this.saveRecommendOrder(userinfo, res.data); // 存储推荐订单到云数据库
-                      wx.showToast({
-                        title: '成功',
-                        icon: 'success'
-                      });
-                      setTimeout(() => {
-                        wx.hideToast();
-                        wx.navigateTo({
-                          url: '/pages/tuijian/tuijian?result=' + encodeURIComponent(res.data.result)
-                        });
-                      }, 2000);
-                    }
+                  console.log(res.data);
+                  this.setData({
+                    result: res.data.result
                   });
-                },
+                  this.setData({
+                    timestamp: new Date() // 设置时间戳
+                  });
+                  this.saveRecommendOrder(userinfo, res.data); // 存储推荐订单到云数据库
+                  wx.showToast({
+                    title: '成功',
+                    icon: 'success'
+                  });
+  
+                  // 关闭加载弹窗
+                  this.setData({
+                    loadModal: false
+                  });
+  
+                  // 跳转到推荐页面
+                  wx.navigateTo({
+                    url: '/pages/tuijian/tuijian?result=' + encodeURIComponent(res.data.result)
+                  });
+                }
               });
-            }, 300) // 设置延迟时间为1秒
+            },
           });
         }
       }
     });
   },
+  
+  
   
 
   saveRecommendOrder(userinfo, result) {

@@ -325,10 +325,24 @@ Page({
     })
   },
   showAwaitToast() {
-    wx.showToast({
-      title: '敬请期待',
-      icon: 'none',
-      duration: 2000
-    });
+    const user = wx.getStorageSync('user');
+    if (!user) {
+      wx.showModal({
+        title: '提示',
+        content: '请先登录',
+        showCancel: false,
+        success(res) {
+          if (res.confirm) {
+            wx.navigateTo({
+              url: '/pages/my/login/login'
+            });
+          }
+        }
+      });
+    } else {
+      wx.navigateTo({
+        url: '/pages/search/lasttime/lasttime'
+      });
+    }
   }
 })

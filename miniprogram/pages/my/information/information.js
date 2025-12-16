@@ -16,10 +16,16 @@ Page({
       user: '',
       pass: '',
       city: '',
-      avatar: ''
+      avatar: 'https://7465-test1-2gmtjo9ua58fe54a-1317526129.tcb.qcloud.la/%E9%99%84%E8%BF%91%E6%99%AF%E7%82%B9%E5%9B%BE%E7%89%87/logo.JPG?sign=a184309a0528611d29b735f99fbd786d&t=1710392441',
     }
   },
-
+  onChooseAvatar(event) {
+    const { detail } = event;
+    this.setData({
+      'info.avatar': detail.avatarUrl
+    });
+  },
+  
   onLoad: async function(options) {
     try {
       const user = wx.getStorageSync('user') || ''; // 获取本地缓存的用户名
@@ -35,8 +41,6 @@ Page({
         this.setData({
           'info.user': userData.user,
           'info.pass': userData.pass,
-          'info.phone': userData.phone,
-          'info.city': userData.city,
           'info.avatar': userData.avatar,
           loading: false
         });
@@ -116,27 +120,31 @@ Page({
   },
   
   uploadAvatar() {
-    wx.chooseImage({
+    // 调用微信开放能力中的选择头像功能
+    wx.chooseAvatar({
       count: 1,
       success: async (res) => {
         const tempFilePath = res.tempFilePaths[0];
-        console.log('选择图片成功', res);
         try {
+          // 上传选择的头像到云存储
           const uploadResult = await wx.cloud.uploadFile({
             cloudPath: 'avatar/' + new Date().getTime() + '.png',
             filePath: tempFilePath
           });
           
           const fileID = uploadResult.fileID;
+          // 更新页面中头像链接的数据
           this.setData({
-            'info.avatar': fileID
+            avatarUrl: tempFilePath
           });
           
+          // 提示上传成功
           wx.showToast({
             title: '上传成功',
             icon: 'success'
           });
         } catch (error) {
+          // 提示上传失败
           console.error('上传失败', error);
           wx.showToast({
             title: '上传失败，请稍后重试',
@@ -145,8 +153,9 @@ Page({
         }
       },
       fail: (err) => {
-        console.error('选择图片失败', err);
+        console.error('选择头像失败', err);
       }
     });
   }
+  
 });

@@ -4,7 +4,6 @@
     "pages/search/search",
     "pages/my/login/login",
     "pages/my/record/record",
-
     "pages/tuijian/tuijian",
     "pages/nearby/nearby",
     "pages/map/inputtip/inputtip",
@@ -27,7 +26,9 @@
     "pages/nearby/shopping/shopping",
     "pages/nearby/shopping/shopdetail/shopdetail",
     "pages/nearby/shopping/shopall/shopall",
-    "pages/my/shopcart/shopcart"
+    "pages/my/shopcart/shopcart",
+    "pages/search/lasttime/lasttime",
+    "pages/feedback/feedback"
   ],
   "window": {
     "backgroundColor": "#F6F6F6",

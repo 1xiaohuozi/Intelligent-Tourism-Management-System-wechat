@@ -1,21 +1,36 @@
 <view>
-    <view class="cu-form-group margin-top">
+    <!-- <view class="cu-form-group margin-top">
         <view class="title">头像：</view>
         <view class="cu-avatar radius bg-gray" bindtap="uploadAvatar">
             <image style="width: 40px;height: 40px;" wx:if="{{info.avatar}}" src="{{info.avatar}}" class="avatar-image"></image>
         </view>
-    </view>
+    </view> -->
     <form bindsubmit="formSubmit">
         <view class="box">
             <tui-input label="账号" name="user" placeholder="请输入账号" clearable value="{{info.user}}"></tui-input>
-            <tui-input label="密码" name="pass" type="password" placeholder="请输入密码" clearable value="{{info.pass}}"></tui-input>
-            <tui-input label="确认密码" name="confirmPass" type="password" placeholder="请确认密码" clearable value="{{info.confirmPass}}"></tui-input>
-            <tui-input label="手机号" name="phone" placeholder="请输入手机号" clearable value="{{info.phone}}"></tui-input>
+            <tui-input label="设置密钥" name="pass" type="password" placeholder="请输入密码" clearable value="{{info.pass}}"></tui-input>
+            <tui-input label="确认密钥" name="confirmPass" type="password" placeholder="请确认密码" clearable value="{{info.confirmPass}}"></tui-input>
+           
             <!-- <tui-input label="居住城市" name="city" placeholder="请输入居住城市" clearable value="{{info.city}}"></tui-input> -->
         </view>
-        <tui-button margin="auto" width="97%" formType="submit">注册</tui-button>
+        <tui-button margin="auto" width="97%" formType="submit">授权注册</tui-button>
         <!-- <tui-button margin="auto" width="97%" bindtap="authAndRegister">授权登录注册</tui-button> -->
     </form>
+    <view class="bg-img bg-mask padding-tb-xl" style="background-image: url('https://7465-test1-2gmtjo9ua58fe54a-1317526129.tcb.qcloud.la/%E9%99%84%E8%BF%91%E6%99%AF%E7%82%B9%E5%9B%BE%E7%89%87/backimage.png?sign=784c0d0e1ed2e1cabf1f06067771275a&t=1710241244');height: 400rpx; margin-top: 20px;">
+  <navigator >
+    <view class="padding-xl text-white">
+      <view class="padding-xs text-xl">
+        注意
+      </view>
+      <view class="padding-xs">
+        1.请牢记用于登录注册使用本小程序的账号密钥。
+      </view>
+      <view class="padding-xs">
+        2.头像 账号 密钥等信息仅用于个人使用记录回溯和智能推荐服务，以保证小程序正常运行，不做其他用途。
+      </view>
 
+    </view>
+  </navigator>
+</view>
     <tui-picker show="{{sexShow}}" pickerData="{{sexList}}" bindhide="sexHide" bindchange="sexChange"></tui-picker>
 </view>

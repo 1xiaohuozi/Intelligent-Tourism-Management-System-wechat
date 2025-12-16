@@ -13,7 +13,14 @@ Page({
       pass: ''
     }
   },
-
+  onLoad(options) {
+    if (options.user && options.pass) {
+      this.setData({
+        'info.user': options.user,
+        'info.pass': options.pass
+      });
+    }
+  },
   formSubmit(e) {
     const type = e.detail.target.dataset.type;
     const info = e.detail.value;
@@ -115,12 +122,17 @@ Page({
           icon: 'success'
         });
         wx.setStorageSync('user', res[0].user);
-        wx.navigateBack({
-          delta: 1
-        });
+       
+        // 在注册成功后延迟 1 秒跳转到登录页面
+setTimeout(() => {
+  wx.switchTab({
+    url: '/pages/my/my'
+  });
+}, 1000);
+
       } else {
         wx.showToast({
-          title: '登录失败',
+          title: '账号或者密码错误',
           icon: 'none'
         });
       }

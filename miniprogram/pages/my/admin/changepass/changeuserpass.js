@@ -18,7 +18,7 @@ Page({
   async getUserList() {
     try {
       // 查询用户列表数据
-      const { data } = await db.collection('userList').get();
+      const { data } = await db.collection('zyzl_userList').get();
 
       // 更新页面数据
       this.setData({ userList: data });

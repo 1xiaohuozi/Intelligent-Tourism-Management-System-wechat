@@ -1,0 +1,74 @@
+<view class="cu-timeline">
+  <view class="cu-time">路线规划</view>
+  <view class="cu-item cur cuIcon-noticefill">
+  <view class="content" wx:for="{{ nearbyList }}" wx:for-item="item" wx:key="index">
+    <!-- <text>{{ item._id }}</text> -->
+    <!-- 在循环内部添加 navigator 结构 -->
+    <navigator url="/pages/nearby/nearbydetail/nearbydetail?id={{ item._id }}">
+      <view class="view">
+        <!-- 添加来自 navigator 部分的其他元素 -->
+        <view class="img">
+          <text class="title"></text>
+          <image  src="{{ item.img }}"></image>
+        </view>
+        <view class="name">
+          <view class="indexing">{{ index + 1 }}</view>
+          <view style="font-family:'阿里妈妈东方大楷 Regular'" class="text">{{ item.name }}</view>
+          <view class="icons">
+            <image class="icon" src="{{ item.eva >= 1 ? '../../../images/star_1.png' : '../../../images/star_0.png' }}"></image>
+            <image class="icon" src="{{ item.eva >= 2 ? '../../../images/star_1.png' : '../../../images/star_0.png' }}"></image>
+            <image class="icon" src="{{ item.eva >= 3 ? '../../../images/star_1.png' : '../../../images/star_0.png' }}"></image>
+            <image class="icon" src="{{ item.eva >= 4 ? '../../../images/star_1.png' : '../../../images/star_0.png' }}"></image>
+            <image class="icon" src="{{ item.eva >= 5 ? '../../../images/star_1.png' : '../../../images/star_0.png' }}"></image>
+          </view>
+          <view class="eva">评价{{ item.eva }}分</view>
+        </view>
+        <view class="addr">
+          <image class="icon" src="../../../images/map_a.png"></image>
+          <view class="txt">{{ item.desc }}</view>
+        </view>
+        <!-- 添加分割线 -->
+        <view class="divLine"></view>
+      </view>
+    </navigator>
+  </view>
+</view>
+
+</view>
+
+<view class="cu-timeline">
+  <view class="cu-time">路线介绍</view>
+  <view class="cu-item">
+    <view class="content">
+      <view class="cu-capsule radius">
+        <view class="cu-tag bg-cyan">{{meridiem}}</view>
+        <view class="cu-tag line-cyan">{{time}}</view>
+      
+     
+      </view>
+     
+      <rich-text  nodes="{{result}}"></rich-text>
+    </view>
+  </view>
+  <view class="cu-item text-red cuIcon-attentionforbidfill">
+    <view class="content bg-red shadow-blur" style="background-image: url('https://7465-test1-2gmtjo9ua58fe54a-1317526129.tcb.qcloud.la/%E9%99%84%E8%BF%91%E6%99%AF%E7%82%B9%E5%9B%BE%E7%89%87/%E9%94%A6%E9%87%8C%E5%8F%A4%E8%A1%97.png?sign=a62848449c30b9ac0c1358f0107801b9&t=1710326181'); color: black; font-size: 20px; text-align: center; font-family: '阿里妈妈东方大楷 Regular';" bindtap="showFeedbackDialog">
+  点击反馈 调整方案
+</view>
+
+</view>
+
+  <view class="cu-time">地图</view>
+  <view class="cu-item text-blue">
+ 
+    <view class="bg-cyan  shadow-blur content">
+      <view class="cu-list menu-avatar radius">
+        <map id="map" class="map2" longitude="{{longitude}}" latitude="{{latitude}}" scale="11" markers="{{markers}}" polyline="{{polylines}}" show-location="true"></map>
+      </view>
+    </view>
+  </view>
+</view>
+<view class='cu-load load-modal' wx:if="{{loadModal}}">
+  <!-- <view class='cuIcon-emojifill text-orange'></view> -->
+  <image src='../../../images/logo.png' class='png' mode='aspectFit'></image>
+  <view class='gray-text'>加载中</view>
+</view>

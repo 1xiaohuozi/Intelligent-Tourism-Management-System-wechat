@@ -47,7 +47,7 @@ Page({
     const formData = e.detail.value;
     const id = this.data.id;
     formData.img = this.data.img;//非常关键，必须替换掉原有图片链接才能够替代更新
-    db.collection('nearbylist').doc(id).update({
+    db.collection('zyzl_nearbylist').doc(id).update({
       data: formData,
       success: res => {
         console.log('Update nearby successfully!', res);

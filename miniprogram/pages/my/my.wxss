@@ -19,8 +19,15 @@ page {
   margin: auto;
   border-radius: 8rpx;
   overflow: hidden;
+  margin-top: 10px;
 }
+.gnBox2{
+  width: 94%;
+  margin: auto;
+  border-radius: 8rpx;
+  overflow: hidden;
 
+}
 .infoLeft {
   width: 30%;
   display: flex;

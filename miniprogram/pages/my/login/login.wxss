@@ -34,12 +34,26 @@ page {
   margin-bottom: 20rpx;
 }
 
-.btnBox {
-  width: 94%;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
+.registerText {
+  font-size: 28rpx;
+  color: rgb(0, 0, 0);
+  text-align: center;
+  margin-top: 35px;
+  font-weight: 1000;
+  text-decoration: underline;
 }
+.center {
+  display: flex;
+  justify-content: center;
+}
+
+.btnBox {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
 
 .b1 {
   background-color: rgb(86, 119, 252);

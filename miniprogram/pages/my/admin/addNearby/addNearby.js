@@ -63,7 +63,7 @@ Page({
   },
   addNearby(formData) {
     // 添加附近地点记录到云数据库
-    db.collection('nearbylist').add({
+    db.collection('zyzl_nearbylist').add({
       data: formData
     })
     .then(res => {
