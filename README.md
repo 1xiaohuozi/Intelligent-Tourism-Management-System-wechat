@@ -1,7 +1,109 @@
-<img width="329" height="719" alt="首页地图页截图" src="https://github.com/user-attachments/assets/7da26220-522e-4843-8099-644aa5fef7eb" />
-<img width="334" height="724" alt="首页地图页截图2" src="https://github.com/user-attachments/assets/afc3c466-1df4-4fb0-804b-ef290f808770" />
-<img width="756" height="564" alt="数据库结构截图" src="https://github.com/user-attachments/assets/fbb6b162-c357-40dc-aa29-eb94581cbda5" />
-<img width="334" height="720" alt="附近景点列表截图1" src="https://github.com/user-attachments/assets/96e2d765-5ddf-49df-8f32-8eaf7adc769b" />
-<img width="328" height="711" alt="个人中心页面截图" src="https://github.com/user-attachments/assets/0f785637-4126-4399-9835-615108d17a1e" />
-<img width="331" height="715" alt="AI推荐界面截图2" src="https://github.com/user-attachments/assets/62ae40d7-846a-4dc5-94c7-027fe0978001" />
-自从疫情结束之后，国内旅游业就逐渐开始蓬勃发展，在这日益上涨的旅游热情之中，蕴藏着不少商业机会。近些年来，智能手机也基本全国普及，很多人出游前都会选择使用手机浏览器等工具查询旅游相关攻略，然而通过这些方式往往搜索到的信息基本都是良莠不齐的，而且还缺乏对用户个性化需求的关注，难以满足不同用户的需求。加上最近DeepSeek等AI工具大面积普及，让不少群众逐渐认识和了解到了人工智能的强大之处，大家对智能化和个性化的服务需求也在日渐高涨。所以目前如果出现一款能够真正懂不同用户需求的个性化旅游应用绝对能抢占一席之地。近些年来，微信小程序也逐渐步入大多数人的视野之中，而且让不少人爱不释手，核心优势就是轻量化和便捷式。那么换一个思路，相比于开发web端或者APP端，采用小程序框架则更加具有优势，用户可以无需下载即可使用主要内容。还有就是目前微信开发者工具已经是高度集成化的开发客户端，提供了大量的开放式接口，并且还自带流量加成。纵观目前市面上的旅游软件，主要功能还是集中在酒店预定和门票购买等消费功能上面，缺乏重视用户的智能化服务。那么本课题主要研究对象就是利用日渐普及的人工智能来针对不同用户的实际情况制定个性化旅游方案，集合微信开发者工具自带的云开发和地图API对接实现自动路径规划，来给用户不一样的旅游体验。再者也可以集成地图导航，附近景点和个人信息等功能，打造一个全生态的旅游小程序，同时留有一定的商品空间，后期逐渐壮大后还可以加强和景区之间的商业合作，从而创造不少的商业价值。
+# Intelligent Tourism Management System
+
+English | [日本語](README.ja.md) | [简体中文](README.zh-CN.md)
+
+![Map home page](assets/cover.png)
+
+A WeChat Mini Program for tourism discovery and trip planning. It combines location services, nearby attractions, route display, user accounts, recommendation history, shopping-related pages, and AI-assisted itinerary recommendations.
+
+## Screenshots
+
+| Map and navigation | Cloud database |
+| --- | --- |
+| ![Map and navigation](assets/screenshot-01.png) | ![Cloud database](assets/screenshot-02.png) |
+
+## Features
+
+- Map-based home page with location permission
+- Place search, POI lookup, weather data, and route planning through AMap
+- Nearby-attraction lists and detail pages
+- AI-assisted travel recommendations based on submitted preferences
+- Recommendation history and re-generation from user feedback
+- User login, registration, profile, and feedback pages
+- Orders, shopping list, and attraction-related shopping pages
+- Administrator pages for managing users and nearby-attraction data
+- WeChat CloudBase database, storage, and cloud functions
+
+## Tech Stack
+
+- WeChat Mini Program
+- JavaScript, WXML, and WXSS
+- WeChat CloudBase
+- Node.js cloud functions with `wx-server-sdk`
+- AMap WeChat Mini Program SDK
+- Baidu Wenxin API integration in the recommendation flow
+- ThorUI and ColorUI components
+- Lodash
+
+## Project Structure
+
+```text
+.
+├── assets/                 # README images
+├── cloudfunctions/         # adminpass, nearbylist, nearbysearch
+├── miniprogram/
+│   ├── components/         # UI components
+│   ├── pages/              # Mini Program pages
+│   ├── util/               # AMap wrappers
+│   └── app.js
+├── package.json
+└── project.config.json
+```
+
+## Requirements
+
+- WeChat Developer Tools
+- A WeChat Mini Program AppID
+- A WeChat CloudBase environment
+- An AMap developer key configured for a WeChat Mini Program
+- Credentials and an access-token endpoint for the configured Baidu Wenxin API flow
+- Node.js for dependency installation
+
+## Setup
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/1xiaohuozi/Intelligent-Tourism-Management-System-wechat.git
+   cd Intelligent-Tourism-Management-System-wechat
+   ```
+
+2. Import the repository root into WeChat Developer Tools.
+3. Create or select a CloudBase environment and update the environment ID in `miniprogram/app.js`.
+4. Replace the AMap key in `miniprogram/util/amap.js` with your own authorized key.
+5. Install the root dependency if required:
+
+   ```bash
+   npm install
+   ```
+
+6. Install dependencies and deploy these cloud functions:
+
+   - `adminpass`
+   - `nearbylist`
+   - `nearbysearch`
+
+7. Create the CloudBase collections referenced by the source code and configure their data and permissions.
+8. Configure the recommendation endpoint and prompt data expected by the `zyzl_recommend` collection.
+9. Add the required request domains to the Mini Program platform configuration.
+10. Compile and preview the application.
+
+> Do not commit private API credentials to a public repository. Use deployment-specific configuration and rotate any credentials that have already been exposed.
+
+## Usage
+
+The bottom navigation provides four main areas:
+
+- **Home** — map, location search, and routes
+- **AI Recommendation** — preference form and generated itinerary
+- **Nearby** — nearby attractions and related content
+- **Profile** — account, records, orders, shopping list, feedback, and administration
+
+Location-related pages require the user to grant location access.
+
+## Data and Deployment Notes
+
+- The project expects specific CloudBase collections and records that are not generated automatically.
+- AI recommendations depend on an externally configured token endpoint and model service.
+- Map and route features depend on AMap service availability and an authorized key.
+- No standalone license file was found in the repository.
